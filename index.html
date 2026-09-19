@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Dice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="dice-card">
+        <p class="eyebrow">Lucky roll</p>
+        <h1>Random Dice</h1>
+
+        <label for="diceNum">Number of dice (1-6)</label>
+        <div class="controls">
+          <input type="number" min="1" max="6" id="diceNum" value="1" />
+          <button type="button" id="rollBtn" onclick="rollBtn()">
+            Roll Dice
+          </button>
+        </div>
+      </section>
+      <section class="result">
+        <div id="diceresult"  aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>

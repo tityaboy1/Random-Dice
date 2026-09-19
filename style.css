@@ -1,0 +1,188 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #1e293b;
+  --card: rgba(15, 23, 42, 0.78);
+  --card-border: rgba(148, 163, 184, 0.2);
+  --text: #e2e8f0;
+  --muted: #cbd5e1;
+  --accent: #f59e0b;
+  --accent-2: #f97316;
+  --shadow: rgba(15, 23, 42, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #334155 0%,
+    var(--bg-2) 38%,
+    var(--bg-1) 100%
+  );
+  color: var(--text);
+}
+
+.page {
+  width: min(92vw, 500px);
+  height: 100vh;
+  padding: 24px;
+}
+
+.dice-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 25px 45px var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(249, 115, 22, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(249, 115, 22, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+strong {
+  font-size: 1.25rem;
+}
+
+.result {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  margin-top: 20px;
+  box-shadow: 0 25px 45px var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+#diceresult {
+  min-height: 124px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+#diceresult:empty::before {
+  content: "Your dice will appear here";
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#diceresult img {
+  width: clamp(72px, 18vw, 100px);
+  height: auto;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 8px;
+  box-shadow: 0 8px 18px rgba(2, 6, 23, 0.35);
+  animation: dice-appear 0.3s ease-out both;
+}
+
+@keyframes dice-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .dice-card {
+    padding: 24px 18px;
+  }
+
+  .result {
+    margin: 0 18px 18px;
+    padding: 16px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  button,
+  input {
+    width: 100%;
+  }
+}
