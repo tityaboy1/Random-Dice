@@ -2,6 +2,8 @@
 
 A small browser-based dice roller built with HTML, CSS, and JavaScript.
 
+demo: https://random-dice-sigma.vercel.app/
+
 ## Features
 
 - Choose between 1 and 6 dice.
